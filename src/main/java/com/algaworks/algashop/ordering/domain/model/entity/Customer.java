@@ -1,5 +1,6 @@
 package com.algaworks.algashop.ordering.domain.model.entity;
 
+import com.algaworks.algashop.ordering.domain.model.AggregateRoot;
 import com.algaworks.algashop.ordering.domain.model.exception.CustomerArchivedException;
 import com.algaworks.algashop.ordering.domain.model.valueobject.*;
 import com.algaworks.algashop.ordering.domain.model.valueobject.id.CustomerId;
@@ -12,7 +13,7 @@ import java.util.UUID;
 
 import static com.algaworks.algashop.ordering.domain.model.exception.ErrorMessages.VALIDATION_ERROR_FULLNAME_IS_NULL;
 
-public class Customer implements Serializable {
+public class Customer implements AggregateRoot<CustomerId>, Serializable {
     private CustomerId id;
     private FullName fullName;
     private BirthDate birthDate;
@@ -110,6 +111,7 @@ public class Customer implements Serializable {
         this.setAddress(address);
     }
 
+    @Override
     public CustomerId id() {
         return id;
     }

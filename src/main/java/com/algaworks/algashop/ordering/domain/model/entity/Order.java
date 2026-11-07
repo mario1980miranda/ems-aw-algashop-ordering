@@ -1,5 +1,6 @@
 package com.algaworks.algashop.ordering.domain.model.entity;
 
+import com.algaworks.algashop.ordering.domain.model.AggregateRoot;
 import com.algaworks.algashop.ordering.domain.model.exception.OrderCannotBeEditedException;
 import com.algaworks.algashop.ordering.domain.model.exception.OrderCannotBePlacedException;
 import com.algaworks.algashop.ordering.domain.model.exception.OrderDoesNotContainOrderItemException;
@@ -20,7 +21,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-public class Order {
+public class Order implements AggregateRoot<OrderId> {
 
     private OrderId id;
     private CustomerId customerId;
@@ -185,6 +186,7 @@ public class Order {
         return OrderStatus.CANCELED.equals(this.status());
     }
 
+    @Override
     public OrderId id() {
         return id;
     }
