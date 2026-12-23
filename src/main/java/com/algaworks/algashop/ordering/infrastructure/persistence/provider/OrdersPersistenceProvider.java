@@ -1,0 +1,42 @@
+package com.algaworks.algashop.ordering.infrastructure.persistence.provider;
+
+import com.algaworks.algashop.ordering.domain.model.entity.Order;
+import com.algaworks.algashop.ordering.domain.model.repository.Orders;
+import com.algaworks.algashop.ordering.domain.model.valueobject.id.OrderId;
+import com.algaworks.algashop.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
+import com.algaworks.algashop.ordering.infrastructure.persistence.disassembler.OrderPersistenceEntityDisassembler;
+import com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.Optional;
+
+@Component
+@RequiredArgsConstructor
+public class OrdersPersistenceProvider implements Orders {
+
+    private final OrderPersistenceEntityRepository persistenceRepository;
+    private final OrderPersistenceEntityAssembler assembler;
+    private final OrderPersistenceEntityDisassembler disassembler;
+
+    @Override
+    public Optional<Order> ofId(OrderId orderId) {
+        return persistenceRepository.findById(orderId.value().toLong())
+                .map(disassembler::toDomainEntity);
+    }
+
+    @Override
+    public boolean exists(OrderId orderId) {
+        return persistenceRepository.existsById(orderId.value().toLong());
+    }
+
+    @Override
+    public void add(Order order) {
+        persistenceRepository.saveAndFlush(assembler.fromDomain(order));
+    }
+
+    @Override
+    public int count() {
+        return Math.toIntExact(persistenceRepository.count());
+    }
+}
