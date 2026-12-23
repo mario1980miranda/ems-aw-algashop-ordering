@@ -40,4 +40,28 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	// Unit tests only: integration tests (*IT) run in the 'integrationTest' task
+	filter {
+		excludeTestsMatching '*IT'
+	}
+}
+
+def integrationTest = tasks.register('integrationTest', Test) {
+	description = 'Run integration tests'
+	group = 'verification'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	shouldRunAfter tasks.named('test')
+	useJUnitPlatform()
+	testLogging {
+		events 'passed'
+	}
+	filter {
+		includeTestsMatching '*IT'
+		excludeTestsMatching '*Test'
+	}
+}
+
+tasks.named('check') {
+	dependsOn tasks.named('test'), integrationTest
 }
